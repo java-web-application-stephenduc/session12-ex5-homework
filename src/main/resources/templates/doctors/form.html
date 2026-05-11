@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Form</title>
+</head>
+<body>
+<h1 th:text="${mode == 'edit' ? 'Update Doctor' : 'Add Doctor'}">Doctor Form</h1>
+
+<form th:action="${mode == 'edit'} ? @{/doctors/update} : @{/doctors}" method="post" th:object="${doctor}">
+    <div>
+        <label for="id">ID:</label>
+        <input id="id" type="text" th:field="*{id}" th:readonly="${mode == 'edit'}">
+    </div>
+    <div>
+        <label for="name">Name:</label>
+        <input id="name" type="text" th:field="*{name}">
+    </div>
+    <div>
+        <label for="phone">Phone:</label>
+        <input id="phone" type="text" th:field="*{phone}">
+    </div>
+    <div>
+        <label for="specialty">Specialty:</label>
+        <input id="specialty" type="text" th:field="*{specialty}">
+    </div>
+    <div>
+        <label for="avatar">Avatar file (in /static/images):</label>
+        <input id="avatar" type="text" th:field="*{avatar}" placeholder="doctor-1.jpg">
+    </div>
+    <button type="submit" th:text="${mode == 'edit' ? 'Update' : 'Create'}">Submit</button>
+</form>
+
+<p><a th:href="@{/doctors}">Back to list</a></p>
+</body>
+</html>
+

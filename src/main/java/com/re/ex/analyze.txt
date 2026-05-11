@@ -1,0 +1,9 @@
+                   --------PHẦN 1 -------
+
+Trong Spring Boot, các cấu hình mặc định (Default Properties) được quản lý thông qua cơ chế auto-configuration.
+Khi ứng dụng khởi động, Spring Boot sẽ tự động nạp một tập hợp giá trị mặc định cho các thông số như server.port, logging.level, datasource,
+và nhiều thành phần khác. Những giá trị này được định nghĩa sẵn trong Spring Boot codebase và được áp dụng nếu người dùng không ghi đè trong application.properties hoặc application.yml.
+
+Danh sách đầy đủ các cấu hình mặc định có thể tìm thấy trong tài liệu chính thức của Spring Boot,
+cụ thể là phần “Common application properties” trong Spring Boot Reference Documentation.
+Đây là nơi liệt kê toàn bộ key cấu hình cùng với giá trị mặc định và mô tả chức năng, giúp lập trình viên dễ dàng tra cứu và tùy chỉnh theo nhu cầu triển khai.

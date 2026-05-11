@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor List</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        img { max-width: 80px; height: auto; }
+        .error { color: #b00020; margin: 8px 0; }
+        .actions { display: flex; gap: 8px; }
+    </style>
+</head>
+<body>
+<h1>Doctor List</h1>
+
+<div class="actions">
+    <a th:href="@{/doctors/new}">Add New Doctor</a>
+</div>
+
+<form th:action="@{/doctors}" method="get">
+    <label for="phone">Search by phone:</label>
+    <input id="phone" name="phone" type="text" th:value="${phone}">
+    <button type="submit">Search</button>
+</form>
+
+<p class="error" th:if="${error == 'duplicate_or_invalid'}">ID is required and must be unique.</p>
+<p class="error" th:if="${error == 'not_found'}">Doctor not found.</p>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Specialty</th>
+        <th>Avatar</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="doctor : ${doctors}">
+        <td th:text="${doctor.id}">BS001</td>
+        <td th:text="${doctor.name}">Name</td>
+        <td th:text="${doctor.phone}">Phone</td>
+        <td th:text="${doctor.specialty}">Specialty</td>
+        <td>
+            <img th:if="${doctor.avatar}" th:src="@{/images/{file}(file=${doctor.avatar})}" alt="avatar">
+            <span th:unless="${doctor.avatar}">No image</span>
+        </td>
+        <td>
+            <a th:href="@{/doctors/edit/{id}(id=${doctor.id})}">Edit</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p>Configured port: <span th:text="${serverPort}">8081</span></p>
+<p>Context path: <span th:text="${contextPath}">/med-manager</span></p>
+</body>
+</html>
+
